@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import Header from "@/components/layout/Header";
+import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import "./globals.css";
 
 const inter = Inter({
@@ -27,6 +28,7 @@ export default function RootLayout({
         <div id="site-main" className="flex-1">
           {children}
         </div>
+        <WhatsAppFloat />
       </body>
     </html>
   );

@@ -2,6 +2,7 @@ import { Clock, Mail, MapPin, Phone, User } from "lucide-react";
 
 export const contactPhone = "8950957812";
 export const contactPhoneTel = "tel:+918950957812";
+export const whatsappUrl = "https://wa.me/918950957812";
 export const contactPerson = "Meet Batish";
 
 export const contactInfo = {
@@ -60,7 +61,7 @@ export const socialLinks = [
   },
   {
     label: "WhatsApp",
-    href: "#",
+    href: whatsappUrl,
     icon: "whatsapp" as const,
   },
 ];
