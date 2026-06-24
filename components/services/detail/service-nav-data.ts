@@ -70,3 +70,6 @@ export const serviceNavItems: ServiceNavItem[] = [
     available: true,
   },
 ];
+
+export const primaryServiceHref =
+  serviceNavItems.find((item) => item.available)?.href ?? "/services/ocean-freight";

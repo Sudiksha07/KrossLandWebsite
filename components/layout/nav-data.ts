@@ -1,3 +1,5 @@
+import { primaryServiceHref } from "@/components/services/detail/service-nav-data";
+
 export type NavLink = {
   label: string;
   href: string;
@@ -6,7 +8,7 @@ export type NavLink = {
 
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
-  { label: "Services", href: "/#services", hasDropdown: true },
+  { label: "Services", href: primaryServiceHref, hasDropdown: true },
   { label: "Process", href: "/#process" },
   { label: "Industries", href: "/#industries"},
   { label: "About Us", href: "/#about" },
@@ -16,6 +18,10 @@ export const navLinks: NavLink[] = [
 export function isNavLinkActive(pathname: string, href: string, hash = "") {
   if (href === "/") {
     return pathname === "/" && !hash;
+  }
+
+  if (href.startsWith("/services/")) {
+    return pathname.startsWith("/services/");
   }
 
   if (href === "/#services") {

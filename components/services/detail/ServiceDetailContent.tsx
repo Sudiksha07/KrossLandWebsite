@@ -10,6 +10,86 @@ type ServiceDetailContentProps = {
 export default function ServiceDetailContent({ data }: ServiceDetailContentProps) {
   const BadgeIcon = data.badgeIcon;
 
+  const processStepsList = (variant: "mobile" | "desktop") => (
+    <ol
+      className={
+        variant === "mobile"
+          ? "process-card-steps grid grid-cols-1 gap-2.5"
+          : "process-card-steps flex flex-col gap-3 sm:min-w-[9.5rem]"
+      }
+    >
+      {data.processSteps.map((item) => {
+        const Icon = item.icon;
+
+        return (
+          <li
+            key={item.step}
+            className={
+              variant === "mobile"
+                ? "flex items-center gap-3 rounded-xl bg-white/[0.06] px-3 py-2.5 ring-1 ring-white/10"
+                : "flex items-center gap-2.5"
+            }
+          >
+            <span
+              className={`flex shrink-0 items-center justify-center rounded-full bg-white/10 ${
+                variant === "mobile" ? "h-8 w-8" : "h-7 w-7"
+              }`}
+            >
+              <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
+            </span>
+            <div className="min-w-0">
+              <p className="text-[9px] font-semibold uppercase tracking-wider text-white/45">
+                {item.step}
+              </p>
+              <p className="text-xs font-semibold leading-snug">{item.title}</p>
+            </div>
+          </li>
+        );
+      })}
+    </ol>
+  );
+
+  const mobileProcessCard = (
+    <ProcessCard attached>
+      <div className="flex flex-col gap-5">
+        <div className="min-w-0">
+          <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-krossland-orange">
+            How it works
+          </p>
+          <h2 className="mt-2 text-base font-bold leading-snug text-white">
+            {data.processCard.title}
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-white/75">
+            {data.processCard.subtitle}
+          </p>
+          <p className="mt-2 text-[11px] leading-relaxed text-white/60">
+            {data.processCard.description}
+          </p>
+        </div>
+        {processStepsList("mobile")}
+      </div>
+    </ProcessCard>
+  );
+
+  const desktopProcessCard = (
+    <ProcessCard>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+        <div className="min-w-0 sm:max-w-[13rem]">
+          <h2 className="text-base font-bold leading-snug transition-colors duration-300 group-hover:text-krossland-orange sm:text-lg">
+            {data.processCard.title}
+          </h2>
+          <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-[13px]">
+            {data.processCard.subtitle}
+          </p>
+          <p className="mt-2 text-[11px] leading-relaxed text-white/60 sm:text-xs">
+            {data.processCard.description}
+          </p>
+        </div>
+        {processStepsList("desktop")}
+      </div>
+    </ProcessCard>
+  );
+
   return (
     <div className="min-w-0 pt-4 sm:pt-5 lg:pt-6">
       <div className="lg:grid lg:grid-cols-[minmax(0,40%)_minmax(0,60%)] lg:items-start lg:gap-6 xl:gap-8">
@@ -67,59 +147,36 @@ export default function ServiceDetailContent({ data }: ServiceDetailContentProps
           direction="right"
           className="relative mt-8 min-w-0 lg:mt-0"
         >
-          <div className="relative mb-24 sm:mb-28 lg:mb-32">
-            <Image
-              src={data.image.src}
-              alt={data.image.alt}
-              width={data.image.width}
-              height={data.image.height}
-              className="h-auto w-full object-contain lg:origin-right lg:scale-105"
-              sizes="(max-width: 1024px) 100vw, 58vw"
-              priority
-            />
+          <div className="relative lg:mb-32">
+            <div className="overflow-hidden rounded-2xl border border-border-card bg-white shadow-[0_16px_40px_rgba(10,27,77,0.1)] lg:overflow-visible lg:rounded-none lg:border-0 lg:bg-transparent lg:shadow-none">
+              <div className="relative bg-gradient-to-b from-krossland-blue/[0.05] via-white to-white p-3 lg:bg-transparent lg:p-0">
+                <Image
+                  src={data.image.src}
+                  alt={data.image.alt}
+                  width={data.image.width}
+                  height={data.image.height}
+                  className="h-auto w-full rounded-xl object-contain lg:rounded-none lg:origin-right lg:scale-105"
+                  sizes="(max-width: 1024px) 100vw, 58vw"
+                  priority
+                />
+              </div>
 
-            <div className="absolute bottom-0 left-8 z-10 w-full max-w-[min(100%,30rem)] translate-y-[80%]">
-              <ProcessCard>
-                <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
-                  <div className="min-w-0 sm:max-w-[13rem]">
-                    <h2 className="text-base font-bold leading-snug transition-colors duration-300 group-hover:text-krossland-orange sm:text-lg">
-                      {data.processCard.title}
-                    </h2>
-                    <p className="mt-2 text-xs leading-relaxed text-white/75 sm:text-[13px]">
-                      {data.processCard.subtitle}
-                    </p>
-                    <p className="mt-2 text-[11px] leading-relaxed text-white/60 sm:text-xs">
-                      {data.processCard.description}
-                    </p>
-                  </div>
+              <div
+                className="h-1 bg-gradient-to-r from-krossland-orange via-krossland-blue to-krossland-navy lg:hidden"
+                aria-hidden="true"
+              />
 
-                  <ol className="process-card-steps flex flex-col gap-3 sm:min-w-[9.5rem]">
-                    {data.processSteps.map((item) => {
-                      const Icon = item.icon;
+              <div className="lg:hidden">{mobileProcessCard}</div>
+            </div>
 
-                      return (
-                        <li key={item.step} className="flex items-center gap-2.5">
-                          <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white/10">
-                            <Icon className="h-3.5 w-3.5" strokeWidth={1.75} aria-hidden="true" />
-                          </span>
-                          <div className="min-w-0">
-                            <p className="text-[9px] font-semibold uppercase tracking-wider text-white/45">
-                              {item.step}
-                            </p>
-                            <p className="text-xs font-semibold">{item.title}</p>
-                          </div>
-                        </li>
-                      );
-                    })}
-                  </ol>
-                </div>
-              </ProcessCard>
+            <div className="absolute bottom-0 left-8 z-10 hidden w-full max-w-[min(100%,30rem)] translate-y-[80%] lg:block">
+              {desktopProcessCard}
             </div>
           </div>
         </AnimateIn>
       </div>
 
-      <AnimateIn delay={0} duration={450} eager className="mt-10 lg:mt-12">
+      <AnimateIn delay={0} duration={450} eager className="mt-10 sm:mt-10 lg:mt-12">
         <div className="rounded-xl border border-border-card bg-white/95 px-4 py-5 shadow-card sm:px-5">
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
             <h2 className="text-lg font-bold text-krossland-navy">

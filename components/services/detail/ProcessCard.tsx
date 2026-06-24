@@ -4,12 +4,19 @@ import { type ReactNode } from "react";
 
 type ProcessCardProps = {
   children: ReactNode;
+  attached?: boolean;
 };
 
-export default function ProcessCard({ children }: ProcessCardProps) {
+export default function ProcessCard({ children, attached = false }: ProcessCardProps) {
   return (
     <div className="process-card group cursor-default">
-      <div className="process-card-inner relative overflow-hidden rounded-2xl bg-krossland-navy p-4 text-white shadow-[0_16px_40px_rgba(10,27,77,0.22)] sm:p-5 sm:py-7">
+      <div
+        className={`process-card-inner relative overflow-hidden bg-krossland-navy p-4 text-white sm:p-5 sm:py-6 ${
+          attached
+            ? "rounded-none shadow-none"
+            : "rounded-2xl shadow-[0_16px_40px_rgba(10,27,77,0.22)]"
+        }`}
+      >
         <div
           className="process-card-shine pointer-events-none absolute -left-full top-0 h-full w-1/2 -skew-x-12 bg-gradient-to-r from-transparent via-white/15 to-transparent"
           aria-hidden="true"

@@ -1,4 +1,8 @@
-import { Clock, Mail, MapPin, Phone } from "lucide-react";
+import { Clock, Mail, MapPin, Phone, User } from "lucide-react";
+
+export const contactPhone = "8950957812";
+export const contactPhoneTel = "tel:+918950957812";
+export const contactPerson = "Meet Batish";
 
 export const contactInfo = {
   eyebrow: "Contact Us",
@@ -6,17 +10,23 @@ export const contactInfo = {
   headingAccent: "Cargo Forward",
   description:
     "Get a free quote or speak with our logistics team. We respond within 2 business hours.",
-  phone: "+91 98765 43210",
+  contactPerson,
+  phone: contactPhone,
   email: "info@krossland.com",
   address: "KrossLand Global Logistics, Mumbai, Maharashtra, India",
-  hours: "Mon – Sat, 9:00 AM – 7:00 PM IST",
+  hours: "24 × 7",
 };
 
 export const contactChannels = [
   {
+    label: "Contact Person",
+    value: contactPerson,
+    icon: User,
+  },
+  {
     label: "Phone",
-    value: contactInfo.phone,
-    href: "tel:+919876543210",
+    value: contactPhone,
+    href: contactPhoneTel,
     icon: Phone,
   },
   {
@@ -34,6 +44,24 @@ export const contactChannels = [
     label: "Business Hours",
     value: contactInfo.hours,
     icon: Clock,
+  },
+];
+
+export const socialLinks = [
+  {
+    label: "LinkedIn",
+    href: "#",
+    icon: "linkedin" as const,
+  },
+  {
+    label: "Instagram",
+    href: "#",
+    icon: "instagram" as const,
+  },
+  {
+    label: "WhatsApp",
+    href: "#",
+    icon: "whatsapp" as const,
   },
 ];
 

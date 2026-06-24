@@ -7,6 +7,7 @@ import { useEffect, useState } from "react";
 import Logo from "./Logo";
 import MobileNav from "./MobileNav";
 import ServicesDropdown from "./ServicesDropdown";
+import { contactPhoneTel } from "@/components/contact/contact-data";
 import { isNavLinkActive, navLinks } from "./nav-data";
 
 function ChevronDownIcon() {
@@ -89,13 +90,13 @@ export default function Header() {
             aria-hidden="true"
           />
 
-          <Link
-            href="/#contact"
+          <a
+            href={contactPhoneTel}
             className="hidden shrink-0 items-center gap-2 rounded-lg bg-krossland-orange px-5 py-2 text-sm font-semibold text-white shadow-sm transition-all hover:bg-orange-hover sm:inline-flex xl:gap-2"
           >
             <span className="whitespace-nowrap">Call Now</span>
             <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-          </Link>
+          </a>
 
           <MobileNav hash={hash} onOpenChange={setMenuOpen} />
         </div>

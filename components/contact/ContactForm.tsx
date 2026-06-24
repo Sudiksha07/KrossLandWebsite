@@ -5,7 +5,10 @@ import { type FormEvent, useState } from "react";
 import { serviceOptions } from "./contact-data";
 
 const inputClassName =
-  "w-full rounded-lg border border-white/10 bg-white/5 px-4 py-3 text-sm text-white placeholder:text-white/40 outline-none transition-colors focus:border-krossland-blue/60 focus:bg-white/[0.07]";
+  "w-full rounded-lg border border-border-card bg-white px-4 py-3 text-sm text-krossland-navy placeholder:text-text-secondary outline-none transition-colors focus:border-krossland-blue focus:ring-2 focus:ring-krossland-blue/15";
+
+const labelClassName =
+  "mb-1.5 block text-xs font-semibold uppercase tracking-wide text-krossland-navy/70";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
@@ -17,12 +20,12 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-2xl border border-white/10 bg-white/[0.04] px-6 py-12 text-center">
-        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-krossland-orange/20 text-krossland-orange">
+      <div className="flex h-full min-h-[360px] flex-col items-center justify-center rounded-2xl border border-border-card bg-white px-6 py-12 text-center shadow-[0_20px_50px_rgba(10,27,77,0.18)]">
+        <span className="flex h-14 w-14 items-center justify-center rounded-full bg-krossland-orange/15 text-krossland-orange">
           <Send className="h-6 w-6" strokeWidth={2} aria-hidden="true" />
         </span>
-        <h3 className="mt-5 text-xl font-bold text-white">Message Sent!</h3>
-        <p className="mt-2 max-w-sm text-sm leading-relaxed text-white/65">
+        <h3 className="mt-5 text-xl font-bold text-krossland-navy">Message Sent!</h3>
+        <p className="mt-2 max-w-sm text-sm leading-relaxed text-text-secondary">
           Thank you for reaching out. Our team will get back to you shortly.
         </p>
       </div>
@@ -32,11 +35,11 @@ export default function ContactForm() {
   return (
     <form
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-white/10 bg-white/[0.04] p-5 sm:p-7"
+      className="rounded-2xl border border-border-card bg-white p-5 shadow-[0_20px_50px_rgba(10,27,77,0.18)] sm:p-7"
     >
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div>
-          <label htmlFor="contact-name" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/55">
+          <label htmlFor="contact-name" className={labelClassName}>
             Full Name
           </label>
           <input
@@ -50,7 +53,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-email" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/55">
+          <label htmlFor="contact-email" className={labelClassName}>
             Email
           </label>
           <input
@@ -64,7 +67,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-phone" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/55">
+          <label htmlFor="contact-phone" className={labelClassName}>
             Phone
           </label>
           <input
@@ -77,7 +80,7 @@ export default function ContactForm() {
         </div>
 
         <div>
-          <label htmlFor="contact-service" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/55">
+          <label htmlFor="contact-service" className={labelClassName}>
             Service
           </label>
           <select
@@ -87,11 +90,11 @@ export default function ContactForm() {
             defaultValue=""
             className={`${inputClassName} appearance-none`}
           >
-            <option value="" disabled className="bg-krossland-navy text-white/50">
+            <option value="" disabled className="text-text-secondary">
               Select a service
             </option>
             {serviceOptions.map((option) => (
-              <option key={option} value={option} className="bg-krossland-navy text-white">
+              <option key={option} value={option} className="text-krossland-navy">
                 {option}
               </option>
             ))}
@@ -100,7 +103,7 @@ export default function ContactForm() {
       </div>
 
       <div className="mt-4">
-        <label htmlFor="contact-message" className="mb-1.5 block text-xs font-semibold uppercase tracking-wide text-white/55">
+        <label htmlFor="contact-message" className={labelClassName}>
           Message
         </label>
         <textarea

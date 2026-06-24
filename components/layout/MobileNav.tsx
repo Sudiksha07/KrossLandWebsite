@@ -5,7 +5,8 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { createPortal } from "react-dom";
-import { serviceNavItems } from "@/components/services/detail/service-nav-data";
+import { serviceNavItems, primaryServiceHref } from "@/components/services/detail/service-nav-data";
+import { contactPhoneTel } from "@/components/contact/contact-data";
 import { isNavLinkActive, navLinks } from "./nav-data";
 
 type MobileNavProps = {
@@ -62,24 +63,32 @@ export default function MobileNav({ hash, onOpenChange }: MobileNavProps) {
         <ul className="flex-1 overflow-y-auto py-2">
           {navLinks.map((link) => {
             if (link.label === "Services") {
-              const active = isNavLinkActive(pathname, "/#services", hash);
+              const active = isNavLinkActive(pathname, primaryServiceHref, hash);
 
               return (
                 <li key={link.label}>
-                  <button
-                    type="button"
-                    onClick={() => setServicesOpen((prev) => !prev)}
-                    className={`flex w-full items-center justify-between px-5 py-3.5 text-left text-[15px] transition-colors ${
-                      active
-                        ? "font-bold text-krossland-navy"
-                        : "font-semibold text-krossland-navy/80"
-                    }`}
-                  >
-                    Services
-                    <span className="text-xs text-krossland-blue">
+                  <div className="flex items-center">
+                    <Link
+                      href={primaryServiceHref}
+                      onClick={() => setMenuOpen(false)}
+                      className={`flex-1 px-5 py-3.5 text-[15px] transition-colors ${
+                        active
+                          ? "font-bold text-krossland-navy"
+                          : "font-semibold text-krossland-navy/80 hover:text-krossland-blue"
+                      }`}
+                    >
+                      Services
+                    </Link>
+                    <button
+                      type="button"
+                      aria-expanded={servicesOpen}
+                      aria-label="Show all services"
+                      onClick={() => setServicesOpen((prev) => !prev)}
+                      className="px-5 py-3.5 text-xs font-semibold text-krossland-blue"
+                    >
                       {servicesOpen ? "−" : "+"}
-                    </span>
-                  </button>
+                    </button>
+                  </div>
 
                   {servicesOpen ? (
                     <ul className="border-t border-border-card bg-krossland-blue/[0.03] py-1">
@@ -123,14 +132,14 @@ export default function MobileNav({ hash, onOpenChange }: MobileNavProps) {
         </ul>
 
         <div className="border-t border-border-card p-4">
-          <Link
-            href="/#contact"
+          <a
+            href={contactPhoneTel}
             onClick={() => setMenuOpen(false)}
             className="flex w-full items-center justify-center gap-2 rounded-lg bg-krossland-orange px-5 py-3 text-sm font-semibold text-white shadow-sm transition-all hover:bg-orange-hover"
           >
             Call Now
             <ArrowRight className="h-4 w-4" strokeWidth={2} aria-hidden="true" />
-          </Link>
+          </a>
         </div>
       </nav>
     </>
