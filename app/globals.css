@@ -1,26 +1,230 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: var(--header-offset);
+  overflow-x: clip;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: clip;
+}
+
+:root {
+  --header-offset: 5rem;
+}
+
+@media (min-width: 640px) {
+  :root {
+    --header-offset: 5.5rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  :root {
+    --header-offset: 6rem;
+  }
+}
+
+@theme inline {
+  /* Fonts */
+  --font-sans: var(--font-inter);
+
+  /* KrossLand Brand Palette */
+  --color-krossland-blue: #1e63ff;
+  --color-krossland-navy: #0a1b4d;
+  --color-krossland-orange: #f59e0b;
+
+  /* Primary Brand (aliases) */
+  --color-navy: #0a1b4d;
+  --color-blue-primary: #1e63ff;
+  --color-orange: #f59e0b;
+  --color-orange-hover: #e58a00;
+
+  /* Header */
+  --color-header-left: #f8fafd;
+  --color-header-right: #dcebff;
+  --color-btn-border: #bfcdf7;
+
+  /* Backgrounds */
+  --color-bg-primary: #f8fafc;
+  --color-bg-secondary: #eef4fb;
+  --color-bg-card: #ffffff;
+
+  /* Typography */
+  --color-text-body: #4f6487;
+  --color-text-secondary: #4f6487;
+  --color-text-light: #7387a8;
+
+  /* Borders & Shadows */
+  --color-border-card: #e8eef7;
+  --shadow-card: 0 4px 14px rgba(10, 27, 77, 0.1);
+  --shadow-header: 0 1px 0 rgba(10, 27, 77, 0.04), 0 4px 12px rgba(10, 27, 77, 0.04);
+
+  /* Gradients — shared across header, hero & image area */
+  --background-image-hero: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f5f8fc 30%,
+    #eaf2fb 70%,
+    #dceaf8 100%
+  );
+  --background-image-header: linear-gradient(
+    135deg,
+    #ffffff 0%,
+    #f5f8fc 30%,
+    #eaf2fb 70%,
+    #dceaf8 100%
+  );
+}
+
+@keyframes ship-drift {
+  0%,
+  100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.04);
+  }
+}
+
+@keyframes gradient-glow {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+.ship-image-drift {
+  animation: ship-drift 18s ease-in-out infinite;
+}
+
+.ship-gradient-glow {
+  animation: gradient-glow 6s ease-in-out infinite;
+}
+
+@keyframes sky-float {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-12px) scale(1.03);
+  }
+}
+
+.sky-blob-float {
+  animation: sky-float 10s ease-in-out infinite;
+}
+
+@keyframes process-wave-mesh-drift {
+  0%,
+  100% {
+    transform: translateX(0) translateY(0);
+  }
+  50% {
+    transform: translateX(-18px) translateY(-4px);
+  }
+}
+
+@keyframes process-wave-strand-pulse {
+  0%,
+  100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.process-wave-mesh {
+  animation: process-wave-mesh-drift 22s ease-in-out infinite;
+}
+
+.process-wave-strand-1 {
+  animation: process-wave-strand-pulse 5s ease-in-out infinite;
+}
+
+.process-wave-strand-2 {
+  animation: process-wave-strand-pulse 6.5s ease-in-out infinite 0.6s;
+}
+
+.process-wave-strand-3 {
+  animation: process-wave-strand-pulse 7.5s ease-in-out infinite 1.2s;
+}
+
+.process-card-inner {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-card:hover .process-card-inner {
+  transform: translateY(-10px) scale(1.025);
+  box-shadow: 0 28px 60px rgba(10, 27, 77, 0.38);
+}
+
+.process-card-shine {
+  transition: left 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-card:hover .process-card-shine {
+  left: 150%;
+}
+
+.process-card-steps li {
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.process-card:hover .process-card-steps li:nth-child(1) {
+  transform: translateX(6px);
+  transition-delay: 0.04s;
+}
+
+.process-card:hover .process-card-steps li:nth-child(2) {
+  transform: translateX(6px);
+  transition-delay: 0.1s;
+}
+
+.process-card:hover .process-card-steps li:nth-child(3) {
+  transform: translateX(6px);
+  transition-delay: 0.16s;
+}
+
+.process-card:hover .process-card-steps li:nth-child(4) {
+  transform: translateX(6px);
+  transition-delay: 0.22s;
+}
+
+.process-card:hover .process-card-steps li span:first-child {
+  background-color: rgba(245, 158, 11, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ship-image-drift,
+  .ship-gradient-glow,
+  .sky-blob-float,
+  .process-wave-mesh,
+  .process-wave-strand-1,
+  .process-wave-strand-2,
+  .process-wave-strand-3 {
+    animation: none;
+  }
+
+  .process-card-inner,
+  .process-card-shine,
+  .process-card-steps li {
+    transition: none;
+  }
+
+  .process-card:hover .process-card-inner {
+    transform: none;
+  }
+
+  .process-card:hover .process-card-steps li {
+    transform: none;
+  }
 }
