@@ -46,9 +46,9 @@ export const advantages: Advantage[] = [
     cardGradient: "from-white via-white to-krossland-orange/[0.14]",
   },
   {
-    title: "Full Cargo Insurance",
+    title: "Customs Clearance Support",
     description:
-      "All-risk and specific coverage options available. Instant claim support with a dedicated claim manager assigned to every shipment.",
+      "Licensed documentation, duty management, and regulatory compliance handled end-to-end so your shipments clear borders faster and without delays.",
     icon: ShieldCheck,
     iconBg: "bg-emerald-500/10",
     iconColor: "text-emerald-600",

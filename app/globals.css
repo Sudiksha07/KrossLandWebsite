@@ -78,6 +78,66 @@ body {
   );
 }
 
+/* KrossLand metallic wordmark */
+.logo-wordmark-metal {
+  background: linear-gradient(
+    180deg,
+    #b8bec6 0%,
+    #7a828c 18%,
+    #434a54 42%,
+    #2f353d 52%,
+    #5f6771 74%,
+    #9aa3ad 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  -webkit-text-stroke: 0.35px rgba(35, 40, 48, 0.45);
+  paint-order: stroke fill;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.55))
+    drop-shadow(0 2px 1px rgba(10, 27, 77, 0.22)) drop-shadow(0 3px 3px rgba(10, 27, 77, 0.12));
+}
+
+.logo-wordmark-a-slot {
+  position: relative;
+  display: inline-grid;
+  place-items: end center;
+}
+
+.logo-wordmark-a-ref {
+  visibility: hidden;
+  grid-area: 1 / 1;
+  line-height: 1;
+}
+
+.logo-wordmark-a {
+  grid-area: 1 / 1;
+  width: 100%;
+  height: 100%;
+  clip-path: polygon(50% 0%, 90% 92%, 72% 92%, 50% 30%, 28% 92%, 10% 92%);
+  background: linear-gradient(
+    180deg,
+    #f0d48e 0%,
+    #d4a84b 28%,
+    #a8741f 48%,
+    #8f6218 58%,
+    #e2bc6a 100%
+  );
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.4))
+    drop-shadow(0 2px 2px rgba(10, 27, 77, 0.28));
+}
+
+.logo-wing-line {
+  height: 2px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #8f6218 0%, #d4a84b 48%, #f0d48e 100%);
+}
+
+.logo-wing-line-mirror {
+  background: linear-gradient(270deg, #8f6218 0%, #d4a84b 48%, #f0d48e 100%);
+}
+
 @keyframes ship-drift {
   0%,
   100% {
@@ -203,6 +263,19 @@ body {
   background-color: rgba(245, 158, 11, 0.22);
 }
 
+@keyframes carrier-marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+.carrier-marquee-track {
+  animation: carrier-marquee 33s linear infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .ship-image-drift,
   .ship-gradient-glow,
@@ -211,6 +284,10 @@ body {
   .process-wave-strand-1,
   .process-wave-strand-2,
   .process-wave-strand-3 {
+    animation: none;
+  }
+
+  .carrier-marquee-track {
     animation: none;
   }
 

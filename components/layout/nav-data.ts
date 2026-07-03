@@ -1,3 +1,5 @@
+import { primaryResourcesHref } from "@/components/layout/resources-nav-data";
+import { primaryContactHref } from "@/components/contact/contact-data";
 import { primaryServiceHref } from "@/components/services/detail/service-nav-data";
 
 export type NavLink = {
@@ -9,10 +11,10 @@ export type NavLink = {
 export const navLinks: NavLink[] = [
   { label: "Home", href: "/" },
   { label: "Services", href: primaryServiceHref, hasDropdown: true },
-  { label: "Process", href: "/#process" },
-  { label: "Industries", href: "/#industries"},
-  { label: "About Us", href: "/#about" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Industries", href: "/#industries" },
+  { label: "Why Us", href: "/#why-choose-us" },
+  { label: "Resources", href: primaryResourcesHref },
+  { label: "Contact", href: primaryContactHref },
 ];
 
 export function isNavLinkActive(pathname: string, href: string, hash = "") {
@@ -24,11 +26,19 @@ export function isNavLinkActive(pathname: string, href: string, hash = "") {
     return pathname.startsWith("/services/");
   }
 
-  if (href === "/#services") {
+  if (href === primaryServiceHref || href === "/#services") {
     return (
       (pathname === "/" && hash === "#services") ||
       pathname.startsWith("/services/")
     );
+  }
+
+  if (href === primaryResourcesHref || href.startsWith("/resources")) {
+    return pathname.startsWith("/resources");
+  }
+
+  if (href === primaryContactHref || href === "/#contact") {
+    return pathname === "/contact";
   }
 
   if (href.startsWith("/#")) {

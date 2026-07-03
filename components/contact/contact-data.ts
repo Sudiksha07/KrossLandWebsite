@@ -1,22 +1,45 @@
-import { Clock, Mail, MapPin, Phone, User } from "lucide-react";
+import { Clock, Headphones, Mail, MapPin, Phone, User } from "lucide-react";
 
+export const primaryContactHref = "/contact";
+
+// Update phone and email here when ready — used across contact, header, and WhatsApp.
 export const contactPhone = "8950957812";
 export const contactPhoneTel = "tel:+918950957812";
 export const whatsappUrl = "https://wa.me/918950957812";
-export const contactPerson = "Meet Batish";
+export const contactEmail = "info@krossland.com";
+export const contactPerson = "Mr. Mitesh";
+
+export const contactResponseTime = "Average Response Time: 30 minutes";
 
 export const contactInfo = {
   eyebrow: "Contact Us",
   heading: "Let's Move Your",
   headingAccent: "Cargo Forward",
   description:
-    "Get a free quote or speak with our logistics team. We respond within 2 business hours.",
+    "Get a free quote or speak with our logistics team. We typically respond within 30 minutes during business hours.",
+  responseTime: contactResponseTime,
   contactPerson,
   phone: contactPhone,
-  email: "info@krossland.com",
-  address: "KrossLand Global Logistics, Mumbai, Maharashtra, India",
-  hours: "24 × 7",
+  email: contactEmail,
+  address: "146, Industrial Area A, Cheema Chowk, Ludhiana",
+  hours: "Monday – Saturday | 9:00 AM – 7:00 PM IST",
+  emergencySupport: "Available 24×7 for Urgent Shipments",
 };
+
+export const contactHighlights = [
+  {
+    title: "Reliable Service",
+    description: "Dependable freight solutions you can count on, shipment after shipment.",
+  },
+  {
+    title: "Transparent Communication",
+    description: "Clear updates and honest pricing at every stage of your cargo journey.",
+  },
+  {
+    title: "Worldwide Network",
+    description: "Global partners and agents connecting your business to key trade corridors.",
+  },
+];
 
 export const contactChannels = [
   {
@@ -33,7 +56,7 @@ export const contactChannels = [
   {
     label: "Email",
     value: contactInfo.email,
-    href: "mailto:info@krossland.com",
+    href: `mailto:${contactEmail}`,
     icon: Mail,
   },
   {
@@ -46,13 +69,18 @@ export const contactChannels = [
     value: contactInfo.hours,
     icon: Clock,
   },
+  {
+    label: "Emergency Support",
+    value: contactInfo.emergencySupport,
+    icon: Headphones,
+  },
 ];
 
 export const socialLinks = [
   {
-    label: "LinkedIn",
+    label: "Facebook",
     href: "#",
-    icon: "linkedin" as const,
+    icon: "facebook" as const,
   },
   {
     label: "Instagram",
@@ -60,19 +88,49 @@ export const socialLinks = [
     icon: "instagram" as const,
   },
   {
-    label: "WhatsApp",
-    href: whatsappUrl,
-    icon: "whatsapp" as const,
+    label: "LinkedIn",
+    href: "#",
+    icon: "linkedin" as const,
+  },
+  {
+    label: "YouTube",
+    href: "#",
+    icon: "youtube" as const,
   },
 ];
 
-export const serviceOptions = [
-  "Ocean Freight",
+export const serviceRequiredOptions = [
+  "Ocean Freight (FCL)",
+  "Ocean Freight (LCL)",
   "Air Freight",
   "Road Transport",
-  "Warehousing",
   "Customs Clearance",
-  "Project Handling",
-  "International Courier",
-  "General Inquiry",
+  "Warehousing",
+  "Door-to-Door Delivery",
+  "Project Cargo",
 ];
+
+export const cargoTypeOptions = [
+  "General Cargo",
+  "Non-Hazardous Chemicals",
+  "Hazardous Cargo",
+  "Machinery",
+  "FMCG",
+  "Textiles",
+  "Auto Parts",
+  "Electronics",
+  "Paper",
+  "Agriculture",
+  "Other",
+];
+
+export const containerTypeOptions = [
+  "FCL",
+  "LCL",
+  "Air Cargo",
+  "Break Bulk",
+  "Project Cargo",
+];
+
+/** @deprecated Use serviceRequiredOptions for the quote form */
+export const serviceOptions = serviceRequiredOptions;

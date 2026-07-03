@@ -23,15 +23,14 @@ export const aboutStory = {
   heading: "Moving the World",
   headingAccent: "With Confidence",
   intro:
-    "KrossLand Global Logistics is a full-service freight forwarding company helping Indian businesses import, export and distribute goods across 150+ countries.",
+    "KrossLand Global Logistics helps businesses simplify international shipping through reliable freight forwarding, customs support, and end-to-end logistics solutions. We work with trusted global partners to ensure your cargo moves safely, efficiently, and on time.",
   paragraphs: [
-    "Founded on the belief that global trade should be simple and transparent, we combine deep customs expertise with reliable carrier partnerships to keep your supply chain moving — on time and on budget.",
-    "From single shipments to complex multi-modal projects, our team manages every milestone so you can focus on growing your business.",
+    "Our team brings years of industry knowledge and works with a carefully selected global partner network to provide dependable logistics solutions. Whether you're shipping your first container or managing regular international cargo, we're committed to making the process simple and transparent.",
   ],
   mission:
-    "To make international logistics accessible, predictable and stress-free for every business we serve.",
+    "To simplify global shipping by delivering reliable, transparent, and cost-effective logistics solutions for businesses of every size.",
   vision:
-    "To be India's most trusted logistics partner — connecting local enterprise to global opportunity.",
+    "To become a trusted global logistics partner known for reliability, customer service, and long-term business relationships.",
   image: {
     src: "/images/company.png",
     alt: "KrossLand Global Logistics headquarters and warehouse facility with branded freight truck",
@@ -42,7 +41,7 @@ export const aboutStory = {
 
 export const aboutValues: AboutValue[] = [
   {
-    title: "Reliability",
+    title: "Reliable Service",
     description: "On-time delivery backed by proven carriers and proactive tracking.",
     icon: ShieldCheck,
     iconBg: "bg-krossland-blue/10",
@@ -52,7 +51,7 @@ export const aboutValues: AboutValue[] = [
     accentLine: "bg-krossland-blue",
   },
   {
-    title: "Transparency",
+    title: "Transparent Communication",
     description: "Clear pricing, honest timelines and updates at every stage.",
     icon: Handshake,
     iconBg: "bg-krossland-orange/10",
@@ -62,7 +61,7 @@ export const aboutValues: AboutValue[] = [
     accentLine: "bg-krossland-orange",
   },
   {
-    title: "Global Reach",
+    title: "Worldwide Network",
     description: "A worldwide network covering major trade lanes and ports.",
     icon: Globe2,
     iconBg: "bg-emerald-500/10",

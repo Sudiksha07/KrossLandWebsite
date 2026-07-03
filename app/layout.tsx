@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
+import BackToTop from "@/components/layout/BackToTop";
+import ConditionalFooter from "@/components/layout/ConditionalFooter";
 import Header from "@/components/layout/Header";
 import WhatsAppFloat from "@/components/layout/WhatsAppFloat";
 import "./globals.css";
@@ -28,7 +30,9 @@ export default function RootLayout({
         <div id="site-main" className="flex-1">
           {children}
         </div>
+        <ConditionalFooter />
         <WhatsAppFloat />
+        <BackToTop />
       </body>
     </html>
   );

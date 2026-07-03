@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react";
 import Link from "next/link";
+import { primaryContactHref } from "@/components/contact/contact-data";
 import AnimateIn from "@/components/ui/AnimateIn";
 import type { Service } from "./services-data";
 
@@ -34,7 +35,7 @@ export default function ServiceCard({ service, index }: ServiceCardProps) {
           </p>
 
           <Link
-            href={service.slug ? `/services/${service.slug}` : "#contact"}
+            href={service.slug ? `/services/${service.slug}` : primaryContactHref}
             className="mt-3 inline-flex items-center gap-1.5 text-sm font-semibold text-krossland-blue active:text-krossland-navy sm:mt-5 sm:transition-colors sm:hover:text-krossland-navy"
           >
             Learn more

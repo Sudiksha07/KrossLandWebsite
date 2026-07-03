@@ -1,5 +1,5 @@
 import AboutSection from "@/components/about/AboutSection";
-import ContactSection from "@/components/contact/ContactSection";
+import CarrierLogosSection from "@/components/home/CarrierLogosSection";
 import Hero from "@/components/home/Hero";
 import IndustriesSection from "@/components/industries/IndustriesSection";
 import ProcessSection from "@/components/process/ProcessSection";
@@ -11,11 +11,11 @@ export default function Home() {
     <div className="min-h-screen overflow-x-clip bg-hero">
       <Hero />
       <ServicesSection embedded />
+      <CarrierLogosSection />
       <ProcessSection />
       <IndustriesSection />
       <WhyChooseUsSection />
       <AboutSection />
-      <ContactSection />
     </div>
   );
 }
