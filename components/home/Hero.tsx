@@ -1,5 +1,4 @@
-import Link from "next/link";
-import { primaryContactHref, whatsappUrl } from "@/components/contact/contact-data";
+import HeroActions from "./HeroActions";
 import HeroImage from "./HeroImage";
 import HeroStats from "./HeroStats";
 
@@ -8,32 +7,6 @@ function GlobeIcon() {
     <svg className="h-3.5 w-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden="true">
       <circle cx="12" cy="12" r="10" />
       <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
-    </svg>
-  );
-}
-
-function SendIcon() {
-  return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="m22 2-7 20-4-9-9-4Z" />
-      <path d="M22 2 11 13" />
-    </svg>
-  );
-}
-
-function ChatIcon() {
-  return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
-    </svg>
-  );
-}
-
-function PlayIcon() {
-  return (
-    <svg className="h-4 w-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-      <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
-      <path d="m10 8 6 4-6 4V8z" />
     </svg>
   );
 }
@@ -61,24 +34,7 @@ export default function Hero() {
               customs expertise, and end-to-end logistics solutions.
             </p>
 
-            <div className="mt-6 flex w-full flex-col gap-3 sm:mt-7 sm:flex-row sm:flex-wrap sm:items-center sm:gap-3 lg:w-auto">
-              <Link
-                href={primaryContactHref}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-krossland-orange px-4 py-3 text-sm font-semibold text-white shadow-card transition-colors hover:bg-orange-hover sm:w-auto sm:px-5 sm:py-2.5"
-              >
-                Get Free Quote
-                <SendIcon />
-              </Link>
-              <a
-                href={whatsappUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex w-full items-center justify-center gap-2 rounded-lg border border-krossland-blue/30 bg-krossland-blue/10 px-4 py-3 text-sm font-semibold text-krossland-blue shadow-card transition-colors hover:bg-krossland-blue/15 sm:w-auto sm:px-5 sm:py-2.5"
-              >
-                <ChatIcon />
-                Start a Chat
-              </a>
-            </div>
+            <HeroActions />
           </div>
 
           <div className="order-2 lg:col-start-2 lg:row-start-1">

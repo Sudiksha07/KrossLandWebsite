@@ -118,8 +118,8 @@ export const blogPosts: BlogPost[] = [
       "Cold chain and ventilated container options",
       "Growing demand in UAE, UK, USA & Southeast Asia",
     ],
-    image: "/images/manufacturing-industry.png",
-    imageAlt: "Agricultural and food products prepared for global export",
+    image: "/images/agro.png",
+    imageAlt: "Tea plantation worker harvesting fresh agro produce for export",
     readTime: "8 min read",
     tag: "Agro Exports",
   },
@@ -141,8 +141,8 @@ export const blogPosts: BlogPost[] = [
       "HS code identification and market research",
       "First-shipment handholding from quote to delivery",
     ],
-    image: "/images/company.png",
-    imageAlt: "KrossLand team supporting new export and import businesses",
+    image: "/images/indiaEasy.png",
+    imageAlt: "Import and export logistics with shipping containers, cargo ship, and freight transport",
     readTime: "10 min read",
     tag: "Getting Started",
   },
@@ -163,8 +163,8 @@ export const blogPosts: BlogPost[] = [
       "Certificate of Origin required for FTA claims",
       "Rules of Origin compliance guidance",
     ],
-    image: "/images/ocean-freight.png",
-    imageAlt: "Global trade process and free trade agreement corridors",
+    image: "/images/trade.png",
+    imageAlt: "Global trade logistics with container ship, freight trucks, and international shipping routes",
     readTime: "8 min read",
     tag: "Trade Policy",
   },
@@ -195,79 +195,20 @@ export const blogPosts: BlogPost[] = [
 export const incotermsIntro = {
   title: "What Are Incoterms?",
   description:
-    "Incoterms (International Commercial Terms) are globally recognised rules published by the International Chamber of Commerce (ICC) that define the responsibilities of buyers and sellers in international trade. They clarify who pays for transport, insurance, customs duties, and at what point risk transfers from seller to buyer. Incoterms 2020 is the current version, consisting of 11 terms across all transport modes and sea/inland waterway-specific rules.",
+    "Incoterms (International Commercial Terms) are globally recognised rules published by the International Chamber of Commerce (ICC) that define the responsibilities of buyers and sellers in international trade. They clarify who pays for transport, insurance, customs duties, and at what point risk transfers from seller to buyer. Below are the key Incoterms 2020 terms we work with most often for ocean, air, and multimodal shipments.",
   image: "/images/intercomes2.png",
   imageAlt: "International commercial terms and global trade agreements",
 };
 
-export const incotermsReferenceImage = {
-  src: "/images/intercomes.png",
-  imageAlt: "Incoterms reference guide for international shipping contracts",
-};
-
 export const incoterms: Incoterm[] = [
   {
-    code: "EXW",
-    name: "Ex Works",
+    code: "CFR",
+    name: "Cost & Freight",
     description:
-      "The seller makes goods available at their premises. The buyer bears all costs, risks, and responsibilities from collection onward, including export clearance.",
-    riskTransfer: "At seller's premises",
-    sellerResponsibility: "Make goods available at named place",
-    buyerResponsibility: "All transport, insurance, export & import clearance",
-  },
-  {
-    code: "FCA",
-    name: "Free Carrier",
-    description:
-      "The seller delivers goods to a carrier or person nominated by the buyer at a named place. Suitable for all transport modes including multimodal.",
-    riskTransfer: "When handed to carrier",
-    sellerResponsibility: "Deliver to carrier at named place, export clearance",
-    buyerResponsibility: "Main carriage, insurance, import clearance",
-  },
-  {
-    code: "CPT",
-    name: "Carriage Paid To",
-    description:
-      "The seller pays freight to the named destination. Risk transfers to the buyer when goods are handed to the first carrier — before the main transit begins.",
-    riskTransfer: "First carrier",
-    sellerResponsibility: "Pay freight to destination, export clearance",
-    buyerResponsibility: "Risk from first carrier, insurance, import clearance",
-  },
-  {
-    code: "CIP",
-    name: "Carriage & Insurance Paid",
-    description:
-      "Like CPT, but the seller must also provide minimum insurance coverage for the goods during main carriage. Common for high-value shipments.",
-    riskTransfer: "First carrier",
-    sellerResponsibility: "Freight + minimum insurance to destination",
-    buyerResponsibility: "Risk from first carrier, import clearance",
-  },
-  {
-    code: "DAP",
-    name: "Delivered at Place",
-    description:
-      "The seller delivers goods ready for unloading at the named destination. The buyer is responsible for import clearance and any import duties.",
-    riskTransfer: "Named destination",
-    sellerResponsibility: "All transport to destination place",
-    buyerResponsibility: "Import clearance, unloading, duties & taxes",
-  },
-  {
-    code: "DPU",
-    name: "Delivered at Place Unloaded",
-    description:
-      "The seller delivers and unloads goods at the named place of destination. The only incoterm requiring the seller to handle unloading at destination.",
-    riskTransfer: "After unloading at destination",
-    sellerResponsibility: "Transport and unloading at named place",
-    buyerResponsibility: "Import clearance, duties & taxes",
-  },
-  {
-    code: "DDP",
-    name: "Delivered Duty Paid",
-    description:
-      "The seller delivers goods to the buyer cleared for import, paying all duties and taxes. Maximum obligation on the seller — common for established trade relationships.",
-    riskTransfer: "Buyer's premises / named place",
-    sellerResponsibility: "Everything including import duties and taxes",
-    buyerResponsibility: "Receive goods at destination",
+      "The seller pays freight to the destination port. Risk transfers when goods are on board the ship at origin — buyer bears risk during ocean transit.",
+    riskTransfer: "On board vessel at origin",
+    sellerResponsibility: "Freight to destination port, export clearance",
+    buyerResponsibility: "Risk during voyage, insurance, import clearance",
   },
   {
     code: "FAS",
@@ -279,31 +220,31 @@ export const incoterms: Incoterm[] = [
     buyerResponsibility: "Loading, freight, insurance, import clearance",
   },
   {
-    code: "FOB",
-    name: "Free on Board",
+    code: "DPU",
+    name: "Delivered at Place Unloaded",
     description:
-      "The seller loads goods on board the vessel at the named port. Risk transfers once goods are on board. One of the most commonly used terms in Indian export contracts.",
-    riskTransfer: "On board vessel",
-    sellerResponsibility: "Load on vessel, export clearance",
-    buyerResponsibility: "Freight, insurance, import clearance",
+      "The seller delivers and unloads goods at the named place of destination. The only incoterm requiring the seller to handle unloading at destination.",
+    riskTransfer: "After unloading at destination",
+    sellerResponsibility: "Transport and unloading at named place",
+    buyerResponsibility: "Import clearance, duties & taxes",
   },
   {
-    code: "CFR",
-    name: "Cost & Freight",
+    code: "CIP",
+    name: "Carriage & Insurance Paid",
     description:
-      "The seller pays freight to the destination port. Risk transfers when goods are on board the ship at origin — buyer bears risk during ocean transit.",
-    riskTransfer: "On board vessel at origin",
-    sellerResponsibility: "Freight to destination port, export clearance",
-    buyerResponsibility: "Risk during voyage, insurance, import clearance",
+      "Like CPT, but the seller must also provide minimum insurance coverage for the goods during main carriage. Common for high-value shipments.",
+    riskTransfer: "First carrier",
+    sellerResponsibility: "Freight + minimum insurance to destination",
+    buyerResponsibility: "Risk from first carrier, import clearance",
   },
   {
-    code: "CIF",
-    name: "Cost, Insurance & Freight",
+    code: "CPT",
+    name: "Carriage Paid To",
     description:
-      "Like CFR, but the seller also provides minimum marine insurance. Very common in Indian export contracts, especially for CIF destination ports in the Middle East and Africa.",
-    riskTransfer: "On board vessel at origin",
-    sellerResponsibility: "Freight + minimum marine insurance to destination port",
-    buyerResponsibility: "Risk during voyage (covered by seller's insurance), import clearance",
+      "The seller pays freight to the named destination. Risk transfers to the buyer when goods are handed to the first carrier — before the main transit begins.",
+    riskTransfer: "First carrier",
+    sellerResponsibility: "Pay freight to destination, export clearance",
+    buyerResponsibility: "Risk from first carrier, insurance, import clearance",
   },
 ];
 

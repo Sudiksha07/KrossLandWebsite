@@ -1,26 +1,21 @@
 import Image from "next/image";
 import SectionHeading from "@/components/ui/SectionHeading";
-import { carrierLogos } from "./carrier-logos-data";
+import { carrierLogos, type CarrierLogo } from "./carrier-logos-data";
 
-function CarrierLogo({
-  name,
-  src,
-  width,
-  height,
-}: {
-  name: string;
-  src: string;
-  width: number;
-  height: number;
-}) {
+function CarrierLogo({ name, src, width, height, wide = false }: CarrierLogo) {
   return (
-    <div className="flex h-14 w-[9.5rem] shrink-0 items-center justify-center px-4 sm:h-16 sm:w-[11rem] sm:px-5">
+    <div className="flex h-20 w-[10rem] shrink-0 items-center justify-center px-5 sm:h-24 sm:w-[11.5rem] sm:px-6 lg:h-28 lg:w-[12.5rem]">
       <Image
         src={src}
         alt={`${name} logo`}
         width={width}
         height={height}
-        className="h-8 w-auto max-w-full object-contain opacity-60 grayscale transition-all duration-300 hover:opacity-100 hover:grayscale-0 sm:h-9"
+        className={`h-auto w-auto max-w-full object-contain object-center opacity-80 transition-opacity duration-300 hover:opacity-100 ${
+          wide
+            ? "max-h-12 sm:max-h-14 lg:max-h-16"
+            : "max-h-14 sm:max-h-[3.75rem] lg:max-h-[4.25rem]"
+        }`}
+        sizes="180px"
       />
     </div>
   );

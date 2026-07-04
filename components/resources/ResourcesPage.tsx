@@ -11,7 +11,6 @@ import {
   faqItems,
   incoterms,
   incotermsIntro,
-  incotermsReferenceImage,
   resourcePageMeta,
   shippingSchedulesInfo,
 } from "./resources-data";
@@ -127,72 +126,73 @@ export default function ResourcesPage() {
               </div>
             </div>
           </div>
-        </section>
 
-        <section
-          id="incoterms-reference"
-          className="scroll-mt-[calc(var(--header-offset)+1rem)] rounded-2xl border border-border-card bg-bg-secondary/80 p-5 sm:p-7 lg:p-8"
-        >
-          <div className="relative mb-6 flex h-44 items-center justify-center overflow-hidden rounded-xl bg-white p-4 sm:mb-7 sm:h-52 sm:p-6">
-            <Image
-              src={incotermsReferenceImage.src}
-              alt={incotermsReferenceImage.imageAlt}
-              width={1200}
-              height={600}
-              className="h-full w-full object-contain object-center"
-              sizes="100vw"
-            />
-          </div>
+          <div className="mt-5 rounded-2xl border border-border-card bg-bg-secondary/80 px-4 pb-4 pt-4 sm:mt-6 sm:px-6 sm:pb-6 sm:pt-5 lg:px-7 lg:pb-7">
+            <div className="relative mb-4 overflow-hidden rounded-xl border border-krossland-blue/15 bg-gradient-to-r from-krossland-navy/[0.07] via-krossland-blue/[0.08] to-krossland-orange/[0.07] px-4 py-4 sm:px-5 sm:py-5">
+              <div
+                className="pointer-events-none absolute -right-6 -top-6 h-24 w-24 rounded-full bg-krossland-orange/15 blur-2xl"
+                aria-hidden="true"
+              />
+              <div
+                className="pointer-events-none absolute -bottom-8 left-1/3 h-20 w-20 rounded-full bg-krossland-blue/10 blur-2xl"
+                aria-hidden="true"
+              />
 
-          <div className="flex flex-col gap-2 border-b border-border-card pb-5 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-krossland-orange">
-                Quick Reference
-              </p>
-              <h3 className="mt-1 text-xl font-extrabold text-krossland-navy sm:text-2xl">
-                Incoterms 2020 at a Glance
-              </h3>
+              <div className="relative">
+                <div className="flex items-center gap-2">
+                  <span
+                    className="h-4 w-1 rounded-full bg-krossland-orange"
+                    aria-hidden="true"
+                  />
+                  <p className="text-xs font-bold uppercase tracking-[0.16em] text-krossland-orange">
+                    Quick Reference
+                  </p>
+                </div>
+                <h3 className="mt-2 text-xl font-extrabold text-krossland-navy sm:text-2xl">
+                  Incoterms 2020 at a Glance
+                </h3>
+                <p className="mt-2 max-w-2xl text-sm leading-relaxed text-text-secondary">
+                  5 key trade terms — tap each card for seller and buyer responsibilities.
+                </p>
+              </div>
             </div>
-            <p className="max-w-md text-sm text-text-secondary">
-              11 standard trade terms — tap each card for seller and buyer responsibilities.
-            </p>
-          </div>
 
-          <div className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {incoterms.map((term, index) => (
-              <AnimateIn key={term.code} delay={index * 30} className="h-full">
-                <article className="flex h-full flex-col rounded-xl border border-border-card bg-white p-4 shadow-card transition-all hover:border-krossland-blue/30 hover:shadow-[0_8px_24px_rgba(10,27,77,0.08)] sm:p-5">
-                  <div className="flex h-[14rem] shrink-0 flex-col sm:h-[12.75rem]">
-                    <div className="flex min-h-12 shrink-0 items-start justify-between gap-3">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-krossland-navy text-xs font-extrabold text-white">
-                        {term.code}
-                      </span>
-                      <span className="line-clamp-2 rounded-full bg-krossland-blue/10 px-2.5 py-1 text-right text-[10px] font-bold uppercase leading-snug tracking-wide text-krossland-blue">
-                        {term.riskTransfer}
-                      </span>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+              {incoterms.map((term, index) => (
+                <AnimateIn key={term.code} delay={index * 30} className="h-full">
+                  <article className="flex h-full flex-col rounded-xl border border-border-card bg-white p-4 shadow-card transition-all hover:border-krossland-blue/30 hover:shadow-[0_8px_24px_rgba(10,27,77,0.08)] sm:p-5">
+                    <div className="flex shrink-0 flex-col">
+                      <div className="flex min-h-12 shrink-0 items-start justify-between gap-3">
+                        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-krossland-navy text-xs font-extrabold text-white">
+                          {term.code}
+                        </span>
+                        <span className="line-clamp-2 rounded-full bg-krossland-blue/10 px-2.5 py-1 text-right text-[10px] font-bold uppercase leading-snug tracking-wide text-krossland-blue">
+                          {term.riskTransfer}
+                        </span>
+                      </div>
+                      <h4 className="mt-3 shrink-0 font-bold text-krossland-navy">{term.name}</h4>
+                      <p className="mt-2 text-sm leading-relaxed text-text-secondary">
+                        {term.description}
+                      </p>
                     </div>
-                    <h4 className="mt-3 shrink-0 font-bold text-krossland-navy">{term.name}</h4>
-                    <p className="mt-2 line-clamp-4 text-sm leading-relaxed text-text-secondary">
-                      {term.description}
-                    </p>
-                  </div>
-                  <dl className="mt-4 shrink-0 space-y-2 border-t border-border-card pt-3 text-xs">
-                    <div>
-                      <dt className="font-bold text-krossland-navy">Seller</dt>
-                      <dd className="mt-0.5 leading-relaxed text-text-secondary">
-                        {term.sellerResponsibility}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="font-bold text-krossland-navy">Buyer</dt>
-                      <dd className="mt-0.5 leading-relaxed text-text-secondary">
-                        {term.buyerResponsibility}
-                      </dd>
-                    </div>
-                  </dl>
-                </article>
-              </AnimateIn>
-            ))}
+                    <dl className="mt-4 shrink-0 space-y-2 border-t border-border-card pt-3 text-xs">
+                      <div>
+                        <dt className="font-bold text-krossland-navy">Seller</dt>
+                        <dd className="mt-0.5 leading-relaxed text-text-secondary">
+                          {term.sellerResponsibility}
+                        </dd>
+                      </div>
+                      <div>
+                        <dt className="font-bold text-krossland-navy">Buyer</dt>
+                        <dd className="mt-0.5 leading-relaxed text-text-secondary">
+                          {term.buyerResponsibility}
+                        </dd>
+                      </div>
+                    </dl>
+                  </article>
+                </AnimateIn>
+              ))}
+            </div>
           </div>
         </section>
 

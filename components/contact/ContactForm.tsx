@@ -83,7 +83,7 @@ function WhatsAppIcon({ className }: { className?: string }) {
   );
 }
 
-export default function ContactForm() {
+export default function ContactForm({ embedded = false }: { embedded?: boolean }) {
   const [submitted, setSubmitted] = useState(false);
 
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -109,7 +109,11 @@ export default function ContactForm() {
     <form
       id="quote-form"
       onSubmit={handleSubmit}
-      className="rounded-2xl border border-border-card bg-white p-5 shadow-card sm:p-7 lg:p-8"
+      className={
+        embedded
+          ? "p-0"
+          : "rounded-2xl border border-border-card bg-white p-5 shadow-card sm:p-7 lg:p-8"
+      }
     >
       <FormSection title="Your Details">
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

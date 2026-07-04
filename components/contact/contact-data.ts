@@ -11,6 +11,9 @@ export const contactPerson = "Mr. Mitesh";
 
 export const contactResponseTime = "Average Response Time: 30 minutes";
 
+export const contactTrustStatement =
+  "Trusted by exporters, importers and manufacturers across the globe.";
+
 export const contactInfo = {
   eyebrow: "Contact Us",
   heading: "Let's Move Your",

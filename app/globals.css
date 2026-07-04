@@ -273,7 +273,7 @@ body {
 }
 
 .carrier-marquee-track {
-  animation: carrier-marquee 33s linear infinite;
+  animation: carrier-marquee 75s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {

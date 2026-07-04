@@ -7,6 +7,7 @@ import {
   contactHighlights,
   contactInfo,
   contactResponseTime,
+  contactTrustStatement,
 } from "./contact-data";
 
 export default function ContactPage() {
@@ -42,6 +43,11 @@ export default function ContactPage() {
             }
             description={contactInfo.description}
           />
+          <AnimateIn delay={80}>
+            <p className="mt-5 max-w-2xl border-l-[3px] border-krossland-orange pl-4 text-base font-semibold leading-relaxed text-krossland-navy sm:text-lg">
+              {contactTrustStatement}
+            </p>
+          </AnimateIn>
           <AnimateIn delay={120}>
             <p className="mt-4 inline-flex items-center gap-2 rounded-full border border-krossland-blue/20 bg-krossland-blue/5 px-4 py-2 text-sm font-semibold text-krossland-blue">
               <span className="h-2 w-2 rounded-full bg-krossland-orange" aria-hidden="true" />

@@ -1,4 +1,5 @@
 import Image from "next/image";
+import ServiceRouteScroll from "./ServiceRouteScroll";
 import ServiceSidebar from "./ServiceSidebar";
 
 type ServiceDetailLayoutProps = {
@@ -24,10 +25,15 @@ export default function ServiceDetailLayout({
       </div>
 
       <div className="relative mx-auto max-w-[90rem] px-3 pb-6 sm:px-4 sm:pb-8 lg:px-4 lg:pb-9">
+        <ServiceRouteScroll />
+
         <div className="flex flex-col gap-5 lg:grid lg:grid-cols-[minmax(280px,300px)_minmax(0,1fr)] lg:items-start lg:gap-0 xl:grid-cols-[minmax(300px,320px)_minmax(0,1fr)]">
           <ServiceSidebar activeSlug={activeSlug} />
 
-          <div className="relative min-w-0 overflow-x-hidden lg:border-l lg:border-krossland-orange/30 lg:pl-6 xl:pl-8">
+          <div
+            id="service-detail-content"
+            className="relative min-w-0 scroll-mt-[var(--header-offset)] overflow-x-hidden lg:border-l lg:border-krossland-orange/30 lg:pl-6 xl:pl-8"
+          >
             <div
               className="pointer-events-none absolute inset-y-0 left-0 w-1 bg-gradient-to-b from-krossland-orange via-krossland-orange/70 to-krossland-orange/40"
               aria-hidden="true"

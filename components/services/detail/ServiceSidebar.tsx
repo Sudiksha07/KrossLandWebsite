@@ -80,7 +80,7 @@ export default function ServiceSidebar({ activeSlug }: ServiceSidebarProps) {
             }
 
             return (
-              <Link key={item.slug} href={item.href} className={className}>
+              <Link key={item.slug} href={item.href} scroll={false} className={className}>
                 <NavItemContent item={item} isActive={isActive} />
               </Link>
             );
