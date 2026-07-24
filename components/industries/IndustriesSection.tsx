@@ -49,15 +49,16 @@ export default function IndustriesSection() {
             />
           ))}
         </div>
-
         <AnimateIn delay={200}>
-          <div className="mt-8 rounded-2xl border border-border-card bg-bg-card px-5 py-8 text-center shadow-card sm:mt-10 sm:px-8 sm:py-10">
+          <div className="mt-8 rounded-2xl border border-blue-200 bg-blue-50 px-5 py-8 text-center shadow-card sm:mt-10 sm:px-8 sm:py-10">
             <h3 className="text-xl font-bold text-krossland-navy sm:text-2xl">
               {industriesCta.title}
             </h3>
-            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-text-secondary sm:text-[15px]">
+
+            <p className="mx-auto mt-3 max-w-xl text-sm leading-relaxed text-slate-600 sm:text-[15px]">
               {industriesCta.description}
             </p>
+
             <a
               href={contactPhoneTel}
               className="mt-6 inline-flex items-center justify-center gap-2 rounded-lg bg-krossland-orange px-5 py-3 text-sm font-semibold text-white shadow-card transition-colors hover:bg-orange-hover sm:px-6 sm:py-2.5"

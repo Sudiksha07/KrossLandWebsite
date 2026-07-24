@@ -3,9 +3,9 @@ import { Clock, Headphones, Mail, MapPin, Phone, User } from "lucide-react";
 export const primaryContactHref = "/contact";
 
 // Update phone and email here when ready — used across contact, header, and WhatsApp.
-export const contactPhone = "8950957812";
-export const contactPhoneTel = "tel:+918950957812";
-export const whatsappUrl = "https://wa.me/918950957812";
+export const contactPhone = "9729307660";
+export const contactPhoneTel = "tel:+919729307660";
+export const whatsappUrl = "https://wa.me/919729307660";
 export const contactEmail = "info@krossland.com";
 export const contactPerson = "Mr. Mitesh";
 

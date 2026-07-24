@@ -1,5 +1,5 @@
 import Image from "next/image";
-import SectionHeading from "@/components/ui/SectionHeading";
+import AnimateIn from "@/components/ui/AnimateIn";
 import { carrierLogos, type CarrierLogo } from "./carrier-logos-data";
 
 function CarrierLogo({ name, src, width, height, wide = false }: CarrierLogo) {
@@ -30,17 +30,18 @@ export default function CarrierLogosSection() {
       className="relative overflow-hidden border-y border-border-card bg-white py-10 sm:py-12 lg:py-14"
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <SectionHeading
-          layout="center"
-          eyebrow="Shipping Line Logos"
-          title={
-            <>
+        <AnimateIn delay={0}>
+          <div className="mx-auto max-w-3xl text-center">
+            <h2 className="text-3xl font-extrabold leading-tight tracking-tight text-krossland-navy sm:text-4xl lg:text-[2.75rem]">
               Global{" "}
               <span className="text-krossland-blue">Carrier Coverage</span>
-            </>
-          }
-          description="Partnered with the world's leading ocean carriers to move your cargo reliably across every major trade lane."
-        />
+            </h2>
+            <p className="mx-auto mt-4 max-w-2xl text-sm leading-relaxed text-text-secondary sm:mt-5 sm:text-base">
+              Partnered with the world&apos;s leading ocean carriers to move your cargo reliably
+              across every major trade lane.
+            </p>
+          </div>
+        </AnimateIn>
       </div>
 
       <div className="relative mt-8 sm:mt-10">

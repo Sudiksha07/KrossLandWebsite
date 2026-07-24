@@ -41,24 +41,6 @@ export default function Footer() {
             <p className="mt-4 text-sm leading-relaxed text-white/70">
               {footerAbout.description}
             </p>
-            <div className="mt-6 flex flex-wrap gap-2.5">
-              {socialLinks.map((social) => {
-                const Icon = socialIconMap[social.icon];
-
-                return (
-                  <a
-                    key={social.label}
-                    href={social.href}
-                    target={social.href.startsWith("http") ? "_blank" : undefined}
-                    rel={social.href.startsWith("http") ? "noopener noreferrer" : undefined}
-                    aria-label={social.label}
-                    className={`flex h-9 w-9 items-center justify-center rounded-md text-white transition-colors ${socialStyles[social.icon]}`}
-                  >
-                    <Icon className="h-4 w-4" />
-                  </a>
-                );
-              })}
-            </div>
           </div>
 
           <div>

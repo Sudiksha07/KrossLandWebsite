@@ -129,21 +129,21 @@ export default function ProcessSection() {
                         />
                       ))}
                     </div>
+                    <article className="flex h-full w-full flex-col rounded-2xl border border-krossland-blue/20 bg-gradient-to-br from-[#1a3278] via-[#244792] to-[#2a5098] p-6 text-left shadow-[0_8px_24px_rgba(10,27,77,0.22)] transition-all duration-300 hover:-translate-y-1 hover:border-krossland-orange/40 hover:shadow-[0_16px_36px_rgba(8,21,64,0.45)]">
 
-                    <article className="flex h-full w-full flex-col rounded-2xl border border-border-card bg-white/95 p-6 text-left shadow-[0_10px_28px_-6px_rgba(10,27,77,0.18)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_32px_-6px_rgba(10,27,77,0.22)]">
                       <span
                         className={`inline-flex h-11 w-11 items-center justify-center rounded-xl ${item.iconBg} ${item.iconColor}`}
                       >
                         <Icon className="h-5 w-5" strokeWidth={1.75} aria-hidden="true" />
                       </span>
 
-                      <h3 className="mt-4 text-lg font-bold text-krossland-navy">
-                        {item.title}
-                      </h3>
+                      <h3 className="mt-4 text-lg font-bold text-white">
+  {item.title}
+</h3>
 
-                      <p className="mt-2 flex-1 text-sm leading-relaxed text-text-secondary">
-                        {item.description}
-                      </p>
+<p className="mt-2 flex-1 text-sm leading-relaxed text-white/80">
+  {item.description}
+</p>
 
                       <span
                         className="mt-5 block h-0.5 w-8 rounded-full bg-krossland-orange"

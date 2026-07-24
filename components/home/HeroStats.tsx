@@ -43,18 +43,22 @@ const stats = [
 
 export default function HeroStats() {
   return (
-    <div className="relative z-10 mx-auto w-full max-w-5xl px-4 sm:px-6 lg:px-8">
-      <div className="grid grid-cols-2 divide-x divide-y divide-border-card overflow-hidden rounded-2xl border border-border-card bg-bg-card shadow-card sm:grid-cols-4 sm:divide-y-0">
+    <div className="relative z-10 mx-auto mt-5 w-full max-w-5xl px-4 sm:mt-6 sm:px-6 lg:mt-6 lg:px-8">
+      <div className="grid grid-cols-2 divide-x divide-y divide-border-card overflow-hidden rounded-2xl border border-border-card bg-white shadow-card sm:grid-cols-4 sm:divide-y-0">
         {stats.map((stat) => (
           <div
             key={stat.label}
-            className="flex items-center gap-2.5 p-3.5 sm:justify-center sm:gap-3 sm:p-6 sm:px-3"
+            className="flex items-center gap-2.5 p-3.5 transition-colors duration-300 hover:bg-krossland-blue/5 sm:justify-center sm:gap-3 sm:p-6 sm:px-3"
           >
-            <div className="shrink-0 text-krossland-blue">{stat.icon}</div>
+            <div className="shrink-0 text-krossland-blue">
+              {stat.icon}
+            </div>
+
             <div className="min-w-0">
               <p className="text-base font-bold text-krossland-navy sm:text-2xl">
                 {stat.value}
               </p>
+
               <p className="text-[10px] leading-snug text-text-light sm:text-sm">
                 {stat.label}
               </p>
