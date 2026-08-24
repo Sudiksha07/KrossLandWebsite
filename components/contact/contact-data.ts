@@ -6,7 +6,7 @@ export const primaryContactHref = "/contact";
 export const contactPhone = "9729307660";
 export const contactPhoneTel = "tel:+919729307660";
 export const whatsappUrl = "https://wa.me/919729307660";
-export const contactEmail = "info@krossland.com";
+export const contactEmail = "sales@krosslandlogistics.com";
 export const contactPerson = "Mr. Mitesh";
 
 export const contactResponseTime = "Average Response Time: 30 minutes";
